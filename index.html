@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="topbar">
+        <h1>Online Shopping</h1>
+        <div class="status">
+          <span id="userBadge" class="badge">Гость</span>
+          <button type="button" id="cartBadge" class="badge-btn">Корзина: 0 шт.</button>
+        </div>
+      </div>
+      <div class="buttons nav">
+        <button id="catalogNavBtn" class="active">Каталог</button>
+        <button id="cartNavBtn">Корзина</button>
+        <button id="accountNavBtn">Личный кабинет</button>
+        <button id="bankNavBtn">Банк</button>
+        <button id="historyNavBtn">История заказов</button>
+        <button id="adminNavBtn" class="hidden">Админ-панель</button>
+      </div>
+    </div>
+
+    <div id="catalogSection" class="view">
+      <h2>Каталог товаров</h2>
+      <div class="buttons" id="categoryButtons"></div>
+
+      <div class="row">
+        <div class="field">
+          <label for="searchInput">Поиск по названию</label>
+          <input id="searchInput" type="text" placeholder="лампа">
+        </div>
+        <div class="field">
+          <label for="minPriceInput">Цена от, ₽</label>
+          <input id="minPriceInput" type="text" placeholder="1500">
+        </div>
+        <div class="field">
+          <label for="maxPriceInput">Цена до, ₽</label>
+          <input id="maxPriceInput" type="text" placeholder="4500">
+        </div>
+        <button id="applyBtn">Применить</button>
+        <button id="resetBtn">Сбросить фильтры</button>
+      </div>
+      <p id="filterMessage" class="message"></p>
+
+      <div class="buttons">
+        <button id="ascBtn">По возрастанию</button>
+        <button id="descBtn">По убыванию</button>
+      </div>
+
+      <p id="counter">Всего товаров: 0</p>
+      <div id="catalog" class="panel"></div>
+
+      <div class="section">
+        <h3>Информация о товаре</h3>
+        <div class="row">
+          <div class="field">
+            <label for="idInput">ID товара</label>
+            <input id="idInput" type="text" placeholder="7">
+          </div>
+          <button id="detailsBtn">Подробнее</button>
+          <button id="addBtn">Добавить в корзину</button>
+        </div>
+        <div id="productInfo" class="panel">Товар не выбран</div>
+        <p id="detailsMessage" class="message"></p>
+      </div>
+    </div>
+
+    <div id="cartSection" class="view hidden">
+      <h2>Корзина</h2>
+      <div id="cartList" class="panel">Корзина пуста</div>
+      <div class="row">
+        <div class="field">
+          <label for="cartIdInput">ID товара в корзине</label>
+          <input id="cartIdInput" type="text" placeholder="7">
+        </div>
+        <button id="plusBtn">+</button>
+        <button id="minusBtn">−</button>
+        <button id="removeBtn">Удалить</button>
+        <button id="clearBtn">Очистить корзину</button>
+      </div>
+      <p id="cartMessage" class="message"></p>
+      <p id="orderSuccess" class="message ok"></p>
+      <div class="totals">
+        <p id="positionsCount">Позиций: 0</p>
+        <p id="unitsCount">Единиц: 0</p>
+        <p id="totalSum">ИТОГО: 0 ₽</p>
+      </div>
+      <div class="buttons checkout-row">
+        <button id="checkoutBtn">Оформить заказ</button>
+      </div>
+    </div>
+
+    <div id="checkoutSection" class="view hidden">
+      <h2>Оформление заказа</h2>
+      <div id="checkoutSummary" class="panel"></div>
+      <form id="checkoutForm">
+        <div class="field">
+          <label for="recipientInput">Имя получателя</label>
+          <input id="recipientInput" type="text" placeholder="Алексей">
+        </div>
+        <div class="field">
+          <label for="addressInput">Адрес доставки</label>
+          <input id="addressInput" type="text" placeholder="Учебная, 10">
+        </div>
+        <span class="label">Способ оплаты</span>
+        <div class="payment-row">
+          <label><input type="radio" name="payment" value="Debit"> Debit</label>
+          <label><input type="radio" name="payment" value="Credit"> Credit</label>
+        </div>
+        <p id="checkoutMessage" class="message"></p>
+        <div class="buttons">
+          <button type="submit">Подтвердить заказ</button>
+          <button type="button" id="backToCartBtn">Назад в корзину</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="accountSection" class="view hidden">
+      <div id="authBlock">
+        <h2>Регистрация</h2>
+        <form id="registerForm">
+          <div class="field">
+            <label for="regNameInput">Имя</label>
+            <input id="regNameInput" type="text" placeholder="Алексей">
+          </div>
+          <div class="field">
+            <label for="regEmailInput">Email</label>
+            <input id="regEmailInput" type="email" placeholder="student@example.com">
+          </div>
+          <button type="submit">Зарегистрироваться</button>
+        </form>
+        <div class="divider"><span>или</span></div>
+        <div id="googleBox" class="google-box"></div>
+        <p class="google-note">Вход через Google (OAuth) — необязательный. Имя и email приходят от Google и сохраняются локально как учебный профиль.</p>
+        <h2>Вход</h2>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmailInput">Email</label>
+            <input id="loginEmailInput" type="email" placeholder="student@example.com">
+          </div>
+          <button type="submit">Войти</button>
+        </form>
+        <p id="accountMessage" class="message"></p>
+        <p id="resetMessage" class="message ok"></p>
+        <div class="buttons checkout-row">
+          <button type="button" id="resetDataBtn">Сбросить учебные данные</button>
+        </div>
+      </div>
+      <div id="profileBlock" class="hidden">
+        <h2>Личный кабинет</h2>
+        <div id="profileInfo" class="panel"></div>
+        <div class="buttons checkout-row">
+          <button id="adminModeBtn">Режим администратора</button>
+          <button id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bankSection" class="view hidden">
+      <h2>Банк</h2>
+      <div class="bank-cards">
+        <div class="bank-card debit">
+          <h4>DEBIT ACCOUNT</h4>
+          <p class="big" id="debitBalanceText">0 ₽</p>
+          <p>Собственные средства</p>
+        </div>
+        <div class="bank-card credit">
+          <h4>CREDIT ACCOUNT</h4>
+          <p class="big" id="creditAvailableText">0 ₽</p>
+          <p>Доступный кредит</p>
+          <p>Лимит: <span class="value" id="creditLimitText">0 ₽</span></p>
+          <p>Задолженность: <span class="value warn" id="creditDebtText">0 ₽</span></p>
+        </div>
+      </div>
+
+      <div class="bank-ops">
+        <div class="bank-op">
+          <h4>Пополнить Debit</h4>
+          <form id="topUpForm">
+            <div class="field">
+              <label for="topUpInput">Сумма, ₽</label>
+              <input id="topUpInput" type="text" placeholder="5000">
+            </div>
+            <button type="submit">Пополнить</button>
+          </form>
+          <p id="topUpMessage" class="message"></p>
+        </div>
+        <div class="bank-op">
+          <h4>Credit → Debit</h4>
+          <form id="creditToDebitForm">
+            <div class="field">
+              <label for="creditToDebitInput">Сумма, ₽</label>
+              <input id="creditToDebitInput" type="text" placeholder="2000">
+            </div>
+            <button type="submit">Перевести</button>
+          </form>
+          <p id="creditToDebitMessage" class="message"></p>
+        </div>
+        <div class="bank-op">
+          <h4>Debit → Credit</h4>
+          <form id="debitToCreditForm">
+            <div class="field">
+              <label for="debitToCreditInput">Сумма, ₽</label>
+              <input id="debitToCreditInput" type="text" placeholder="1000">
+            </div>
+            <button type="submit">Погасить</button>
+          </form>
+          <p id="debitToCreditMessage" class="message"></p>
+        </div>
+      </div>
+
+      <h3>История операций</h3>
+      <div id="bankHistory" class="panel">Операций пока нет</div>
+    </div>
+
+    <div id="historySection" class="view hidden">
+      <h2>История заказов</h2>
+      <p id="historyMessage" class="message"></p>
+      <div id="historyList"></div>
+    </div>
+
+    <div id="adminSection" class="view hidden">
+      <h2>Админ-панель</h2>
+      <div class="buttons admin-tabs">
+        <button id="adminProductsTabBtn" class="active">Товары</button>
+        <button id="adminCategoriesTabBtn">Категории</button>
+        <button id="adminOrdersTabBtn">Заказы</button>
+        <button id="adminAnalyticsTabBtn">Аналитика</button>
+      </div>
+      <p id="adminMessage" class="message"></p>
+
+      <div id="adminProductsBlock">
+        <h3 id="productFormTitle">Новый товар</h3>
+        <form id="productForm" class="admin-form">
+          <div class="field">
+            <label for="productNameInput">Название</label>
+            <input id="productNameInput" type="text" placeholder="Мышь">
+          </div>
+          <div class="field">
+            <label for="productCategorySelect">Категория</label>
+            <select id="productCategorySelect"></select>
+          </div>
+          <div class="field">
+            <label for="productPriceInput">Цена, ₽</label>
+            <input id="productPriceInput" type="text" placeholder="1200">
+          </div>
+          <button type="submit">Сохранить</button>
+          <button type="button" id="productFormResetBtn">Сбросить форму</button>
+        </form>
+        <p id="productFormMessage" class="message"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Цена</th>
+                <th>Состояние</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminCategoriesBlock" class="hidden">
+        <h3>Добавить категорию</h3>
+        <form id="categoryAddForm" class="admin-form">
+          <div class="field">
+            <label for="categoryAddInput">Название категории</label>
+            <input id="categoryAddInput" type="text" placeholder="Аксессуары">
+          </div>
+          <button type="submit">Добавить</button>
+        </form>
+        <p id="categoryAddMessage" class="message"></p>
+        <h3>Переименовать категорию</h3>
+        <form id="categoryRenameForm" class="admin-form">
+          <div class="field">
+            <label for="renameCategorySelect">Текущая категория</label>
+            <select id="renameCategorySelect"></select>
+          </div>
+          <div class="field">
+            <label for="renameCategoryInput">Новое название</label>
+            <input id="renameCategoryInput" type="text" placeholder="Для дома">
+          </div>
+          <button type="submit">Переименовать</button>
+        </form>
+        <p id="categoryRenameMessage" class="message"></p>
+        <div id="adminCategoriesList"></div>
+        <p id="categoryListMessage" class="message"></p>
+      </div>
+
+      <div id="adminOrdersBlock" class="hidden">
+        <div class="row">
+          <div class="field">
+            <label for="adminPaymentFilter">Оплата</label>
+            <select id="adminPaymentFilter">
+              <option value="ALL">Все</option>
+              <option value="PAID">Оплаченные</option>
+              <option value="UNPAID">Неоплаченные</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="adminStageFilter">Стадия обработки</label>
+            <select id="adminStageFilter">
+              <option value="ALL">Все стадии</option>
+              <option value="NEW">NEW</option>
+              <option value="PROCESSING">PROCESSING</option>
+              <option value="SHIPPED">SHIPPED</option>
+              <option value="COMPLETED">COMPLETED</option>
+            </select>
+          </div>
+        </div>
+        <p id="adminOrdersMessage" class="message"></p>
+        <div id="adminOrdersList"></div>
+      </div>
+
+      <div id="adminAnalyticsBlock" class="hidden">
+        <p id="analyticsMessage" class="message"></p>
+        <div id="analyticsPanel" class="panel"></div>
+        <h3>Популярные товары</h3>
+        <div id="analyticsRating" class="panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
